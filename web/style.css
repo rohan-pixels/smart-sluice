@@ -1,0 +1,192 @@
+/* ============================================
+   AGRIFLOW – PREMIUM DARK IOT DASHBOARD
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== ROOT COLORS ===== */
+:root {
+  --bg-1: #070B14;
+  --bg-2: #0D1222;
+  --card-bg: rgba(255,255,255,0.05);
+  --card-border: rgba(255,255,255,0.08);
+
+  --accent: #00F5A0;
+  --accent-2: #00D9F5;
+
+  --danger: #FF3B30;
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  padding: 22px 35px;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(15px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.navbar h2 {
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg,#ffffff,var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ===== STATUS BADGE ===== */
+.status {
+  padding: 6px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  background: rgba(0,245,160,0.15);
+  border: 1px solid rgba(0,245,160,0.4);
+  color: var(--accent);
+  box-shadow: 0 0 15px rgba(0,245,160,0.3);
+  transition: 0.3s;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  padding: 50px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+  gap: 35px;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(25px);
+  padding: 35px;
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(0,245,160,0.1), transparent 60%);
+  opacity: 0;
+  transition: 0.4s;
+  pointer-events: none;   /* VERY IMPORTANT */
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0,245,160,0.3);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card.wide {
+  grid-column: span 2;
+}
+
+/* ===== TITLES ===== */
+.card h3 {
+  margin-bottom: 25px;
+  font-weight: 600;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* ===== BIG WATER VALUE ===== */
+.big {
+  font-size: 64px;
+  font-weight: 800;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--accent);
+  text-shadow: 0 0 30px rgba(0,245,160,0.5);
+  margin-bottom: 15px;
+}
+
+/* ===== GATE STATUS ===== */
+#gateStatus {
+  font-weight: 600;
+}
+
+#gateStatus:contains("CLOSED") {
+  color: var(--danger);
+}
+
+/* ===== INPUT ===== */
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 15px;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0,245,160,0.2);
+}
+
+/* ===== BUTTON ===== */
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  font-weight: 700;
+  font-size: 15px;
+  background: linear-gradient(135deg,var(--accent),var(--accent-2));
+  color: #000;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0,245,160,0.5);
+}
+
+/* ===== CHART ===== */
+canvas {
+  margin-top: 20px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .card.wide {
+    grid-column: span 1;
+  }
+
+  .big {
+    font-size: 48px;
+  }
+
+  .container {
+    padding: 40px 25px;
+  }
+}

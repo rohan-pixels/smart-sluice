@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AgriFlow Dashboard</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+  <h2>🌾 AgriFlow</h2>
+  <div id="status" class="status">CONNECTING...</div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Live Water Level</h3>
+    <div id="waterLevel" class="big">--</div>
+    <p>Gate Status: <span id="gateStatus">--</span></p>
+  </div>
+
+  <div class="card">
+    <h3>Control Panel</h3>
+
+    <input type="number" id="targetInput"
+           placeholder="Enter target level (cm)">
+
+    <button id="updateBtn">Update Target</button>
+
+    <button id="openBtn" style="margin-top:15px;">
+      Open Gate
+    </button>
+
+    <button id="closeBtn"
+      style="margin-top:10px;background:linear-gradient(135deg,#FF3B30,#FF9500);">
+      Close Gate
+    </button>
+  </div>
+
+  <div class="card wide">
+    <h3>History Graph (Last 20)</h3>
+    <canvas id="chart"></canvas>
+  </div>
+
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
